@@ -1,6 +1,6 @@
 Reference,Qty,Part,Package,Manufacturer part,Shop,Link,Unit price (INR),Line total (INR),Notes
 U1,1,BQ25886 2S boost charger,VQFN-24,TI BQ25886RGER,Mouser India,https://www.mouser.in/ProductDetail/595-BQ25886RGER,353.5,353.50,Not on Robu
-U2,1,"TPS62160 buck, adjustable",WSON-8 2x2,TI TPS62160DSGR,Robu,https://robu.in/product/tps62160dsgr-texas-instruments-dc-dc-switching-step-down-regulator-adjustable-3v-17vin-2-25-mhz-0-9v-6v-1aout-wson-8/,77,77.00,"Out of stock at Robu, Mouser and element14. Same-footprint stand-in: TPS62170DSGR (0.5 A max) on Robu for Rs 50: https://robu.in/product/tps62170dsgr-texas-instruments-step-down-type-adjustable-900mv6v-500ma-3v17v-wson-8-ep2x2-dc-dc-converters-rohs/"
+U2,1,"TPS62160 buck, adjustable, 1 A",WSON-8 2x2,TI TPS62160QDSGRQ1,Mouser India,https://www.mouser.in/ProductDetail/595-TPS62160QDSGRQ1,224.52,224.52,"Automotive version of TPS62160DSGR: same footprint, pinout and 1 A. The DSGR was out of stock everywhere"
 U3,1,TPS61088 boost,VQFN-20,TI TPS61088RHLR,Robu,https://robu.in/product/tps61088rhlr-texas-instruments-boost-type-adjustable-4-5v12-6v-2-7v12v-10a-vqfn-20-ep3-6x4-6-dc-dc-converters-rohs/,205,205.00,
 U4,1,BQ29209 2S overvoltage + balancing,SON-8 3x3,TI BQ29209DRBR,Mouser India,https://www.mouser.in/ProductDetail/595-BQ29209DRBR,109.87,109.87,Not on Robu
 Q1,1,N-MOSFET 30 V,SOT-23,HUASHUO AO3400A,Robu,https://robu.in/product/1-month-warranty-414/,4.5,4.50,

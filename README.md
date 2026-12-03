@@ -47,7 +47,7 @@ I printed it in PETG at 0.2 mm layers with 4 walls. The base prints flat, and th
 ## Building one
 
 1. Get the PCB made.
-2. Order the parts from `bom.csv`. Most of it comes from Robu. The two TI chips Robu doesn't have, the Würth switches, the fuse and the female headers come from Mouser India.
+2. Order the parts from `bom.csv`. Most of it comes from Robu. The three TI chips Robu doesn't have in stock, the Würth switches, the fuse and the female headers come from Mouser India.
 3. Do the SMD parts first. The QFN chips need hot air or a hotplate. Then do the switches, the USB-C port and the headers. The 2x2 male headers go on the bottom.
 4. Solder the battery wires to the BT1 and BT2 pads, and check polarity with a multimeter before you put the cells in.
 5. Charge it, check every output with a multimeter, and then put it in the case.
@@ -66,12 +66,12 @@ Be careful with the cells. Use a matched pair, don't short them, and don't leave
 
 Everything comes from two shops: Robu, and Mouser India for the parts Robu doesn't sell. Prices are what each shop listed for one piece in December 2026, in rupees. The male header is one 40-pin strip, which covers both 2x2 headers. The full list with notes is in [`bom.csv`](bom.csv).
 
-The TPS62160DSGR was out of stock at Robu, Mouser and element14 when I checked. If it's still out of stock, the TPS62170DSGR uses the same footprint and Robu has it, but it only does 0.5 A.
+For U2 I used the TPS62160QDSGRQ1. It's the automotive version of the TPS62160DSGR on the schematic, with the same footprint and pinout and still 1 A. The normal DSGR was out of stock at Robu, Mouser and element14 when I checked.
 
 | Ref | Qty | Part | Manufacturer part | Shop | Price (₹) | Total (₹) |
 |---|---|---|---|---|---|---|
 | U1 | 1 | BQ25886 2S boost charger (VQFN-24) | TI BQ25886RGER | [Mouser India](https://www.mouser.in/ProductDetail/595-BQ25886RGER) | 353.5 | 353.50 |
-| U2 | 1 | TPS62160 buck, adjustable (WSON-8 2x2) | TI TPS62160DSGR | [Robu](https://robu.in/product/tps62160dsgr-texas-instruments-dc-dc-switching-step-down-regulator-adjustable-3v-17vin-2-25-mhz-0-9v-6v-1aout-wson-8/) | 77 | 77.00 |
+| U2 | 1 | TPS62160 buck, adjustable, 1 A (WSON-8 2x2) | TI TPS62160QDSGRQ1 | [Mouser India](https://www.mouser.in/ProductDetail/595-TPS62160QDSGRQ1) | 224.52 | 224.52 |
 | U3 | 1 | TPS61088 boost (VQFN-20) | TI TPS61088RHLR | [Robu](https://robu.in/product/tps61088rhlr-texas-instruments-boost-type-adjustable-4-5v12-6v-2-7v12v-10a-vqfn-20-ep3-6x4-6-dc-dc-converters-rohs/) | 205 | 205.00 |
 | U4 | 1 | BQ29209 2S overvoltage + balancing (SON-8 3x3) | TI BQ29209DRBR | [Mouser India](https://www.mouser.in/ProductDetail/595-BQ29209DRBR) | 109.87 | 109.87 |
 | Q1 | 1 | N-MOSFET 30 V (SOT-23) | HUASHUO AO3400A | [Robu](https://robu.in/product/1-month-warranty-414/) | 4.5 | 4.50 |
@@ -114,6 +114,6 @@ The TPS62160DSGR was out of stock at Robu, Mouser and element14 when I checked. 
 | R21 R23 | 2 | 261 ohm 1% (design says 260) (0603) | Yageo RC0603FR-07261RL | [Robu](https://robu.in/product/rc0603fr-07261rl-yageo-100mw-thick-film-resistors-75v-%c2%b1100ppm-%e2%84%83-%c2%b11-261%cf%89-0603-chip-resistor-surface-mount-rohs/) | 0.12 | 0.24 |
 | R24 | 1 | 1 k 1% (0603) | Yageo RC0603FR-071KL | [Robu](https://robu.in/product/rc0603fr-071kl-yageo-res-thick-film-0603-1k-ohm-1-0-1w1-10w-%c2%b1100ppm-c-pad-smd-t-r/) | 0.23 | 0.23 |
 | R25 | 1 | 100 ohm 1% (0603) | Yageo RC0603FR-07100RL | [Robu](https://robu.in/product/rc0603fr-07100rl-yageo-res-thick-film-0603-100-ohm-1-0-1w1-10w-%c2%b1100ppm-c-pad-smd-t-r/) | 0.24 | 0.24 |
-| | | | | | **Total** | **2205.04** |
+| | | | | | **Total** | **2352.56** |
 
 That total is just parts. Shipping and the PCB are extra.
