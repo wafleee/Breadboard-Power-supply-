@@ -28,13 +28,6 @@ From the charger's system output, the power switch feeds two regulators:
 - **TPS62160 (buck)** brings the pack down to 3.3 V or 5 V. The switch just swaps which resistor sits in the feedback divider. With 470k/150k I get 3.31 V, and with 770k/150k it's 4.91 V.
 - **TPS61088 (boost)** brings the pack up to 9 V or 12 V, the same way. 360k/56k gives 9.0 V and 500k/56k gives 12.0 V.
 
-```
-USB-C -> BQ25886 charger -> 2S 18350 pack (BQ29209 + fuse)
-                |
-               SYS -> power switch -> TPS62160 -> 3.3 / 5 V  -> breadboard + female headers
-                                   -> TPS61088 -> 9 / 12 V   -> female headers
-```
-
 ## Schematic
 
 The KiCad files are in [`pcb/`](pcb/). You can also open the whole project in the KiCanvas link at the top.
