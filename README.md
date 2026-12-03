@@ -31,7 +31,7 @@ Standard breadboard supplies (like the MB102) need a wall adapter or a USB cable
 | Jumper outputs | 2 × 1×2 female headers for the low-voltage rail, 2 × 1×2 for the high-voltage rail |
 | Controls | Power slide switch at the back, two voltage-select switches on top |
 | Indicators | Two status LEDs |
-| Board size | 50.0 × 46.4 mm, 2-layer |
+| Board size | 50.0 × 46.4 mm, 4-layer |
 
 ## How it works
 
