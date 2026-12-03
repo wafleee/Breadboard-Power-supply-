@@ -1,62 +1,43 @@
 # Breadboard Power Supply
 
-A pocket-sized, rechargeable power supply that plugs straight onto the edge of a breadboard. It is inspired by the [MEGO breadboard power supply](https://www.tindie.com/products/evoinmotion/new-mego-4-24v-breadboard-power-supply/), and runs from two 18350 Li-ion cells that charge over USB-C.
+I got tired of breadboard power supplies that need a wall adapter, only give 3.3 V and 5 V, and keep popping out of the breadboard. So I made my own. It runs off two 18350 cells, charges over USB-C, and clips straight onto the power rails of a normal breadboard. The idea came from the MEGO power supply by EIM Technology.
 
-Built for Hack Club **Forge**.
+Made for Hack Club Forge.
 
-[![View PCB on KiCanvas](https://hack.club/pcb-badge)](https://kicanvas.org/?github=https://github.com/wafleee/Breadboard-Power-supply-/tree/main/pcb)
+[View the PCB in KiCanvas](https://kicanvas.org/?github=https://github.com/wafleee/Breadboard-Power-supply-/blob/main/pcb/Bread%20board%20power%20supply.kicad_pcb)
 
-![3D render of the board](images/3d-top.png)
+![PCB front](images/pcb-front.png)
 
-## Why?
+## What it does
 
-Standard breadboard supplies (like the MB102) need a wall adapter or a USB cable, give you only 3.3 V and 5 V, and fall off the breadboard. This one:
+- Two outputs at once: a low rail you can switch between 3.3 V and 5 V, and a high rail you can switch between 9 V and 12 V
+- The low rail goes into the breadboard through male headers on the bottom of the board
+- Four female headers on top so you can pull either rail off with jumper wires
+- Charges from any USB-C charger
+- A power switch on the back, and two small slide switches on top to pick the voltages
+- Two status LEDs for charging
 
-- runs on its own batteries, so there are no cables on your desk
-- gives two low-voltage rails **and** a high-voltage rail at the same time
-- plugs onto the breadboard power rails with male headers underneath
-- has female headers on top, so you can take extra power off with jumper wires
-- charges from any USB-C charger
-
-## Features
-
-| | |
-|---|---|
-| Battery | 2 × 18350 Li-ion in series (2S, 6.0–8.4 V) |
-| Charging | USB-C, 5 V, TI BQ25886 boost charger with PowerPath |
-| Battery protection | TI BQ29209 overvoltage protection + automatic cell balancing, plus a fuse |
-| Low-voltage rail | **3.3 V or 5 V**, selected by a slide switch (TI TPS62160 buck, up to 1 A) |
-| High-voltage rail | **9 V or 12 V**, selected by a slide switch (TI TPS61088 boost) |
-| Breadboard outputs | 2 × 2×2 male headers on the bottom (low-voltage rail + GND) |
-| Jumper outputs | 2 × 1×2 female headers for the low-voltage rail, 2 × 1×2 for the high-voltage rail |
-| Controls | Power slide switch at the back, two voltage-select switches on top |
-| Indicators | Two status LEDs |
-| Board size | 50.0 × 46.4 mm, 4-layer |
+The board is 50 x 46.4 mm and 4 layers.
 
 ## How it works
 
-```
-USB-C 5 V ──► BQ25886 boost charger ──► 2S 18350 pack (6.0–8.4 V)
-                       │                     │
-                       │               BQ29209 OVP + balancing, fuse
-                       ▼
-                     SYS ──► SW1 power switch ──► VIN
-                                                   ├──► TPS62160 buck  ──► 3.3 V / 5 V  (SW3)
-                                                   │                        ├─ male headers → breadboard rails
-                                                   │                        └─ 2 × female headers
-                                                   └──► TPS61088 boost ──► 9 V / 12 V   (SW2)
-                                                                            └─ 2 × female headers
-```
+USB-C power goes into a BQ25886. That's a charger that boosts 5 V up to charge the two cells in series (2S, so 6 to 8.4 V). A BQ29209 sits on the pack and watches for overvoltage on either cell, and it balances them if they drift apart. There's also a fuse between the pack and the charger.
 
-1. **Charging.** USB-C (power-only, with 5.1 k CC pull-downs) feeds the BQ25886, which boosts 5 V up to charge the two cells in series. Resistors set the charge current, input current limit and charge voltage.
-2. **Protection.** The BQ29209 watches each cell. If either goes over voltage it trips its output, and it balances the cells when they drift apart. A fuse sits between the pack and the charger.
-3. **Power switch.** SW1 connects the charger's system output to the regulators.
-4. **Low-voltage rail.** The TPS62160 steps the pack down. SW3 swaps the feedback divider: 470 k / 150 k gives 3.31 V, and 770 k / 150 k gives 4.91 V.
-5. **High-voltage rail.** The TPS61088 steps the pack up. SW2 swaps the feedback divider: 360 k / 56 k gives 9.0 V, and 500 k / 56 k gives 12.0 V.
+From the charger's system output, the power switch feeds two regulators:
+
+- **TPS62160 (buck)** brings the pack down to 3.3 V or 5 V. The switch just swaps which resistor sits in the feedback divider. With 470k/150k I get 3.31 V, and with 770k/150k it's 4.91 V.
+- **TPS61088 (boost)** brings the pack up to 9 V or 12 V, the same way. 360k/56k gives 9.0 V and 500k/56k gives 12.0 V.
+
+```
+USB-C -> BQ25886 charger -> 2S 18350 pack (BQ29209 + fuse)
+                |
+               SYS -> power switch -> TPS62160 -> 3.3 / 5 V  -> breadboard + female headers
+                                   -> TPS61088 -> 9 / 12 V   -> female headers
+```
 
 ## Schematic
 
-![Schematic](images/schematic.png)
+The KiCad files are in [`pcb/`](pcb/). You can also open the whole project in the KiCanvas link at the top.
 
 ## PCB
 
@@ -64,64 +45,33 @@ USB-C 5 V ──► BQ25886 boost charger ──► 2S 18350 pack (6.0–8.4 V)
 |---|---|
 | ![PCB front](images/pcb-front.png) | ![PCB back](images/pcb-back.png) |
 
-## 3D view
-
-| Top | Bottom |
-|---|---|
-| ![3D top](images/3d-top.png) | ![3D bottom](images/3d-bottom.png) |
-
 ## Case
 
-A 3D-printed two-part case (base and lid), designed in Fusion for FDM printing:
+I designed a two-part 3D-printed case in Fusion. It's 2.5 mm walls all round and four M3 screws hold it together. The batteries sit in open-top cradles with slots for the wires. There's a proper USB-C shaped hole, and little printed caps that stick the voltage switches up through the lid. A printed rod pokes out the back for the power switch. The front is open underneath so the male headers can reach the breadboard.
 
-- 2.5 mm walls, held together with four M3 screws
-- open-top battery cradles with slots for the cell wires
-- a USB-C shaped port opening
-- slots for the voltage-select switches, with small printed caps that extend the levers
-- a printed push-rod for the rear power switch
-- an open bottom at the front, so the male headers reach the breadboard
-
-![Case](images/case.png)
-
-Print in PETG, 0.2 mm layers, 4 perimeters. Print the base floor-down; the lid needs supports under the front section and the cradles.
-
-## Photos
-
-![Assembled power supply on a breadboard](images/photo-breadboard.jpg)
-
-## Repository layout
-
-```
-├── README.md
-├── bom.csv            parts list with Indian suppliers
-├── pcb/               KiCad project (.kicad_pro, .kicad_sch, .kicad_pcb)
-├── cad/               case files (Fusion .f3d, STEP, STL)
-├── images/            renders, screenshots and photos used in this README
-└── production/        Gerbers, drill files, pick-and-place, if you order the PCB
-```
+I printed it in PETG at 0.2 mm layers with 4 walls. The base prints flat, and the lid needs supports under the front part and the cradles.
 
 ## Building one
 
-1. Order the PCB (and optionally assembly) using the files in `production/`.
-2. Order the parts in [`bom.csv`](bom.csv). The TI chips are not stocked by Robu or Robocraze, so get them from DigiKey India.
-3. Solder the SMD parts first (the QFN chips need hot air or a reflow plate), then the switches, the USB-C port and the headers. The 2×2 male headers go on the **bottom**.
-4. Solder the battery wires to the BT1/BT2 pads. Check polarity with a multimeter **before** fitting the cells.
-5. Charge over USB-C, check every rail with a multimeter, then fit the board in the case.
+1. Get the PCB made.
+2. Order the parts from `bom.csv`. Robu and Robocraze don't carry the TI chips, so I got those from DigiKey India.
+3. Do the SMD parts first. The QFN chips need hot air or a hotplate. Then do the switches, the USB-C port and the headers. The 2x2 male headers go on the bottom.
+4. Solder the battery wires to the BT1 and BT2 pads, and check polarity with a multimeter before you put the cells in.
+5. Charge it, check every output with a multimeter, and then put it in the case.
 
-> ⚠️ **Li-ion safety:** use a matched pair of cells, never short the pack, and don't leave it charging unattended until you've tested it.
+Be careful with the cells. Use a matched pair, don't short them, and don't leave it charging alone until you know it works.
 
-## Known issues / next revision
+## Things I'd fix next time
 
-- **Power switch current:** SW1 carries the whole battery current, but the WS-SLTV switch is rated only 500 mA. Heavy loads on the 12 V rail can exceed that. Next revision: use the switch to drive the regulators' enable pins or a load-switch MOSFET.
-- **SW1 footprint:** the rear power switch should be right-angle (Würth 450302014072), but the PCB uses the vertical WS-SLTV footprint for all three switches.
-- **Non-standard values:** R12 (770 k), R15 (500 k), R5 (5.7 k), R22 (440 Ω) and R21/R23 (260 Ω) are not standard values, and C3 (30 µF) and C6 (44 µF) don't exist as single 0805 parts. The BOM lists the nearest real parts.
-- **Capacitor voltage:** the 22 µF output capacitors on the 9/12 V rail must be rated 25 V. A 1206 footprint would keep more of their capacitance at 12 V.
-- **Inductors:** check the 1008 inductors' saturation current against the charge current and the boost current limit.
-- **Fuse:** F1 has no value set yet.
+- The power switch carries all the battery current, but it's only rated for 500 mA. If you pull a lot from the 12 V rail that's too much. Next time I'll have it switch the regulators' enable pins instead.
+- The back switch should be a right-angle one (Würth 450302014072), but the board uses the vertical footprint.
+- Some values on the schematic don't exist as real parts: 770k, 500k, 5.7k, 440 and 260 ohm resistors, plus 30 µF and 44 µF caps. The BOM lists the closest ones you can actually buy.
+- The 22 µF caps on the 12 V rail need to be 25 V parts. 1206 would hold up better than 0805 at that voltage.
+- I need to check the inductor saturation currents, and I haven't picked a fuse value yet.
 
-## Bill of materials
+## Parts list
 
-Prices are single-unit, in INR, including GST where the shop shows it. "check" means look up the price on the link (search links are marked "search"). A full CSV version is in [`bom.csv`](bom.csv).
+Prices are for one piece in rupees, with GST where the shop shows it. "check" means I didn't have a price, so look it up on the link. Links marked "search" go to a search page on that shop. The same list is in [`bom.csv`](bom.csv).
 
 | Ref | Qty | Part | Package | Spec | Where to buy | Price (₹) | Notes |
 |---|---|---|---|---|---|---|---|
@@ -172,7 +122,3 @@ Prices are single-unit, in INR, including GST where the shop shows it. "check" m
 | R24 | 1 | 1 k | 0603 | 1% | [Robu (search)](https://robu.in/?s=1k+0603) | check |  |
 | R25 | 1 | 100 | 0603 | 1% | [Robu (search)](https://robu.in/?s=100+ohm+0603) | check |  |
 | H1 H2 | 2 | M3 mounting hole | - | - | - | 0 | Not a part. Use M3 screws for the case |
-
-## Credits
-
-Designed by Arham (wafleee). Inspired by the MEGO breadboard power supply from EIM Technology.
